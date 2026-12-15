@@ -55,6 +55,7 @@ const feedbackForm=$('#feedback-form');
 feedbackForm.addEventListener('submit',async ev=>{
   ev.preventDefault();
   if(!feedbackForm.reportValidity())return;
+  if(!window.PLANNER_CONFIG?.feedbackEndpoint){status.textContent='香江版回饋服務尚未接通。';return;}
   const button=$('#feedback-send'), status=$('#feedback-status');
   if(button.disabled)return;
   const data=new FormData(feedbackForm);
@@ -62,7 +63,7 @@ feedbackForm.addEventListener('submit',async ev=>{
   data.set('site_version',SITE_VERSION);
   button.disabled=true;status.textContent='Sending…／正在傳送…';
   try{
-    const response=await fetch(feedbackForm.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+    const response=await fetch(window.PLANNER_CONFIG.feedbackEndpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});
     if(!response.ok)throw Error('send failed');
     feedbackForm.reset();status.textContent='謝謝你的回饋！';
   }catch{

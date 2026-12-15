@@ -22,6 +22,7 @@
  }
  async function headers(signal){
   if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+  if(!config.endpoint)throw Error('香江版獨立服務尚未配置。');
   const key=dev?input?.value.trim():'';
   if(key)return {'Content-Type':'application/json','Authorization':'Bearer '+key};
   if(!config.turnstileSiteKey)throw Error('公开访问尚未配置，请使用开发测试入口。');

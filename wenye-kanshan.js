@@ -1,19 +1,18 @@
 (()=> {
 "use strict";
-const files={idle:"待机_5秒_320x320_20fps_透明.gif",hello:"打招呼_4秒_320x320_20fps_透明.gif",work:"电脑_6秒_320x320_20fps_透明.gif",wander:"晃悠_320x320_3秒_20fps_透明.gif",sleep:"瞌睡_5秒_320x320_20fps_透明.gif",play:"运球_4秒_320x320_20fps_透明.gif"};
-const root=document.createElement("aside");root.id="wenye-kanshan";root.setAttribute("aria-label","看山陪伴");
-root.innerHTML='<button type="button" class="ks-launch" aria-label="打开看山陪伴" aria-expanded="false" aria-controls="ks-panel"><img alt="" decoding="async"><span class="ks-name">看山</span></button><section id="ks-panel" hidden><header class="ks-head"><div><strong>看山</strong><small>你的山野旅伴</small></div><button type="button" class="ks-close" aria-label="收起聊天">×</button></header><div class="ks-messages" role="log" aria-live="polite"></div><div class="ks-quick"><button type="button" data-target="plan-form">规划徒步</button><button type="button" data-target="trail-insights">知友经验</button><a href="journal.html">徒步档案</a></div><p class="ks-note">发送消息会将当前规划表、最多60项清单、最近对话及已开启的记忆传至模型服务，请勿填写敏感信息。</p><form class="ks-compose"><input maxlength="1200" autocomplete="off" placeholder="告诉看山你想做什么" aria-label="给看山留言"><button type="submit">发送</button></form><label class="ks-motion"><input type="checkbox">减少动画</label></section>';
+const root=document.createElement("aside");root.id="wenye-kanshan";root.setAttribute("aria-label","Little Trail陪伴");
+root.innerHTML='<button type="button" class="ks-launch" aria-label="打开Little Trail陪伴" aria-expanded="false" aria-controls="ks-panel"><img alt="" hidden><span class="ks-name">Little Trail</span></button><section id="ks-panel" hidden><header class="ks-head"><div><strong>Little Trail</strong><small>你的山野旅伴</small></div><button type="button" class="ks-close" aria-label="收起聊天">×</button></header><div class="ks-messages" role="log" aria-live="polite"></div><div class="ks-quick"><button type="button" data-target="plan-form">规划徒步</button><button type="button" data-target="trail-insights">公開路線資料</button><a href="journal.html">徒步档案</a></div><p class="ks-note">发送消息会将当前规划表、最多60项清单、最近对话及已开启的记忆传至模型服务，请勿填写敏感信息。</p><form class="ks-compose"><input maxlength="1200" autocomplete="off" placeholder="告诉Little Trail你想做什么" aria-label="给Little Trail留言"><button type="submit">发送</button></form><label class="ks-motion" hidden><input type="checkbox">减少动画</label></section>';
 document.body.append(root);
 const launch=root.querySelector(".ks-launch"),img=launch.querySelector("img"),panel=root.querySelector("#ks-panel"),log=root.querySelector(".ks-messages"),motion=root.querySelector(".ks-motion input");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");motion.checked=reduced.matches;
 let state="",timer=0,lastAction=Date.now(),open=false;
-const status=document.createElement("span");status.className="ks-status";status.textContent="看山";launch.append(status);
+const status=document.createElement("span");status.className="ks-status";status.textContent="Little Trail";launch.append(status);
 function busy(){return !!requestController||!!document.querySelector("#run-panel:not([hidden])")||!!document.querySelector("#ti-run:disabled");}
 function rest(){const h=new Date().getHours();return h<5||h>=23||Date.now()-lastAction>180000?"sleep":"idle";}
-function show(s,ms=0){clearTimeout(timer);if(busy())s="work";if(motion.checked){img.hidden=true;status.hidden=false;}else{status.hidden=true;img.hidden=false;if(state!==s||!img.getAttribute("src"))img.src=encodeURIComponent(files[s]);}state=s;if(ms)timer=setTimeout(()=>show(rest()),ms);}
+function show(s,ms=0){clearTimeout(timer);img.hidden=true;status.hidden=false;state=s;if(ms)timer=setTimeout(()=>show(rest()),ms);}
 function add(t,role="assistant"){const p=document.createElement("p");p.className="ks-"+role;p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight;}
 function greeting(){try{const personalized=memory?.greeting(memorySnapshot());if(personalized)return personalized;}catch{}const h=new Date().getHours();return h<5||h>=23?"夜深了，今天也可以慢慢计划下一次出发。":h<11?"早上好，今天想去哪里走走？":h<18?"今天想探索哪一片山野？":"晚上好，一起准备下一次出发吧。";}
-function toggle(v){open=v;panel.hidden=!v;launch.setAttribute("aria-expanded",String(v));launch.setAttribute("aria-label",v?"收起看山陪伴":"打开看山陪伴");lastAction=Date.now();if(v){if(!log.childElementCount)add(greeting());show("hello",4000);panel.querySelector(".ks-close").focus();}else{show(rest());launch.focus();}}
+function toggle(v){open=v;panel.hidden=!v;launch.setAttribute("aria-expanded",String(v));launch.setAttribute("aria-label",v?"收起Little Trail陪伴":"打开Little Trail陪伴");lastAction=Date.now();if(v){if(!log.childElementCount)add(greeting());show("hello",4000);panel.querySelector(".ks-close").focus();}else{show(rest());launch.focus();}}
 launch.addEventListener("click",()=>toggle(!open));root.querySelector(".ks-close").addEventListener("click",()=>toggle(false));
 root.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){e.stopPropagation();toggle(false);}});
 
@@ -37,7 +36,7 @@ function valid(k,v){if(!Object.hasOwn(labels,k))return false;const el=form.eleme
 }
 function display(k,v){if(k==="hiking_party"&&typeof v==="string")return v.startsWith("Solo")?"独自出行":"结伴同行";return String(v??"未填写");}
 
-const actionLabels={plan:"生成徒步计划",search:"检索当前路线的知友经验",checklist:"查看准备清单",trip:"查看当前行程"};
+const actionLabels={plan:"生成徒步计划",search:"检索当前路线的公開路線資料",checklist:"查看准备清单",trip:"查看当前行程"};
 function offerAction(action){
  if(!Object.hasOwn(actionLabels,action))return;
  const id=tripId(),rev=revision,base=JSON.stringify(snapshot());
@@ -58,13 +57,13 @@ function offerAction(action){
 
 
 const memory=window.WenyeMemory;
-const memoryBox=document.createElement("details");memoryBox.className="ks-memory";const memoryTitle=document.createElement("summary");memoryTitle.textContent="看山的记忆本";memoryBox.append(memoryTitle);
+const memoryBox=document.createElement("details");memoryBox.className="ks-memory";const memoryTitle=document.createElement("summary");memoryTitle.textContent="Little Trail的记忆本";memoryBox.append(memoryTitle);
 const memoryBody=document.createElement("div");memoryBox.append(memoryBody);panel.querySelector(".ks-note").before(memoryBox);
 function renderMemory(){
  memoryBody.replaceChildren();
  if(!memory){memoryBody.textContent="记忆模块不可用。";return;}
  try{
- const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=memory.enabled();label.append(check,document.createTextNode("允许看山引用长期偏好与近期徒步经历"));memoryBody.append(label);
+ const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=memory.enabled();label.append(check,document.createTextNode("允许Little Trail引用长期偏好与近期徒步经历"));memoryBody.append(label);
  check.onchange=()=>{try{memory.setEnabled(check.checked);clearPatch();history=[];requestController?.abort();log.replaceChildren();renderMemory();add(check.checked?"以后聊天时，我可以参考你允许使用的徒步记忆。":"已关闭记忆引用，并清空本次对话上下文。原档案仍在本机。");}catch{renderMemory();add("未能保存记忆设置。");}};
  const note=document.createElement("p");note.textContent="与徒步档案共享。本次需求优先。开启后，发送消息时会将以下偏好及最近三次允许引用的记录摘要发送给模型。关闭不会删除原档案。";memoryBody.append(note);
  const base=memory.profile();const editor=document.createElement("form");editor.className="ks-memory-editor";
@@ -85,7 +84,7 @@ function offerChecklist(expected,changes,next){
  const keys=new Set();
  if(changes.length>10||!changes.every(c=>{if(!c||keys.has(c.key)||!Object.hasOwn(statusLabels,c.status)||!expected.items.some(i=>i.key===c.key))return false;keys.add(c.key);return true;})){add("无法确认清单物品或状态，未修改。");return;}
  clearPatch();const box=document.createElement("div");box.className="ks-patch";
- const title=document.createElement("strong");title.textContent="看山建议更新准备清单";box.append(title);
+ const title=document.createElement("strong");title.textContent="Little Trail建议更新准备清单";box.append(title);
  for(const c of changes){const i=expected.items.find(i=>i.key===c.key),row=document.createElement("p");row.textContent=i.list+" · "+i.name+(i.quantity?"（"+i.quantity+"）":"")+"："+statusLabels[i.availability]+" / "+(i.packed?"已装包":"未装包")+" → "+statusLabels[c.status]+(c.status==="packed"&&i.availability==="needed"?"（同时标为已有）":c.status==="needed"?"（同时取消装包）":"");box.append(row);}
  const buttons=document.createElement("div");buttons.className="ks-patch-actions";const yes=document.createElement("button"),no=document.createElement("button");yes.type=no.type="button";yes.textContent="确认修改清单";no.textContent="暂不修改";buttons.append(yes,no);box.append(buttons);log.append(box);pendingPatch=box;log.scrollTop=log.scrollHeight;
  no.onclick=()=>{clearPatch();add("好，清单保持原样。");};
@@ -105,7 +104,7 @@ function offerMemory(expected,patch,next){
  if(!changes.every(([k,v])=>Object.hasOwn(memory.limits,k)&&typeof v==="string"&&v.length<=memory.limits[k])){add("记忆建议格式无效，未保存。");return;}
  const edits=changes.filter(([k,v])=>expected.profile[k]!==v);if(!edits.length){next();return;}
  clearPatch();const box=document.createElement("div");box.className="ks-patch";
- const title=document.createElement("strong");title.textContent="看山建议记住";box.append(title);
+ const title=document.createElement("strong");title.textContent="Little Trail建议记住";box.append(title);
  for(const [k,v] of edits){const row=document.createElement("p");row.textContent=memory.labels[k]+"："+(expected.profile[k]||"未记录")+" → "+(v||"清除");box.append(row);}
  const buttons=document.createElement("div");buttons.className="ks-patch-actions";const yes=document.createElement("button"),no=document.createElement("button");yes.type=no.type="button";yes.textContent="确认记住";no.textContent="不保存";buttons.append(yes,no);box.append(buttons);log.append(box);pendingPatch=box;log.scrollTop=log.scrollHeight;
  no.onclick=()=>{clearPatch();add("好，长期偏好不变。");};
@@ -117,7 +116,7 @@ function propose(patch,base,rev,id,action,expected,checklistChanges,memoryContex
  const changes=Object.entries(patch||{}).filter(([k,v])=>valid(k,v)&&base[k]!==v);
  if(!changes.length){next();return;}
  clearPatch();const box=document.createElement("div");box.className="ks-patch";
- const title=document.createElement("strong");title.textContent="看山建议修改";box.append(title);
+ const title=document.createElement("strong");title.textContent="Little Trail建议修改";box.append(title);
  for(const [k,v] of changes){const row=document.createElement("p");row.textContent=labels[k]+"："+display(k,base[k])+" → "+display(k,v);box.append(row);}
  const actions=document.createElement("div");actions.className="ks-patch-actions";
  const yes=document.createElement("button"),no=document.createElement("button");yes.type=no.type="button";yes.textContent="应用到规划表";no.textContent="暂不修改";actions.append(yes,no);box.append(actions);log.append(box);pendingPatch=box;log.scrollTop=log.scrollHeight;

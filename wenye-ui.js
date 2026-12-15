@@ -1,7 +1,7 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='usability20261210-3', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='hk-migration-20261215-1', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -24,7 +24,7 @@ document.addEventListener('click',event=>{const a=event.target.closest('a[href]'
 
 const top=$('body>header');
 if(top){
- const brand=top.querySelector('.brand');if(brand){brand.replaceChildren(el('span','问野','ui-brand-cn'),el('span','little trail','ui-brand-en'));brand.setAttribute('aria-label','问野 Little Trail 首页');}
+ const brand=top.querySelector('.brand');if(brand){brand.replaceChildren(el('span','Little Trail','ui-brand-cn'),el('span','little trail','ui-brand-en'));brand.setAttribute('aria-label','Little Trail Little Trail 首页');}
  const utility=el('div',undefined,'ui-utilities');const avatar=el('a',undefined,'ui-avatar');avatar.href='journal.html#profile';avatar.setAttribute('aria-label','我的资料管理');avatar.title='我的资料管理';avatar.append(icon('profile'));utility.append(avatar);top.querySelector('.ui-utilities')?.remove();top.append(utility);
  // Legacy text navigation is replaced by the five destinations and avatar.
  top.querySelectorAll('.toplinks>a').forEach(a=>a.remove());const examples=top.querySelector('.toplinks');if(examples){examples.classList.add('ui-planner-examples');main.prepend(examples);}
@@ -54,9 +54,9 @@ if(isPlanner){
  const greeting=hero.querySelector('.wenye-tagline');greeting.id='ui-greeting';
  const companion=$('#wenye-kanshan');if(companion){hero.insertBefore(companion,hero.querySelector('.wenye-hero-content'));companion.classList.add('ui-hero-companion');}
  const compose=el('form',undefined,'ui-home-compose');compose.id='ui-home-compose';
- const input=el('textarea');input.id='ui-home-message';input.rows=1;input.maxLength=1200;input.placeholder='告诉看山你的出行计划…';input.setAttribute('aria-label','告诉看山你的出行计划');input.required=true;
- const send=el('button','↗');send.type='submit';send.setAttribute('aria-label','和看山聊聊出行计划');compose.append(input,send);
- const privacy=el('p','发送后将使用现有看山对话服务；修改行程前仍需你确认。','ui-home-privacy');
+ const input=el('textarea');input.id='ui-home-message';input.rows=1;input.maxLength=1200;input.placeholder='告诉Little Trail你的出行计划…';input.setAttribute('aria-label','告诉Little Trail你的出行计划');input.required=true;
+ const send=el('button','↗');send.type='submit';send.setAttribute('aria-label','和Little Trail聊聊出行计划');compose.append(input,send);
+ const privacy=el('p','发送后将使用现有Little Trail对话服务；修改行程前仍需你确认。','ui-home-privacy');
  const quick=el('div',undefined,'ui-home-quick');quick.setAttribute('aria-label','快捷建议');
  function talk(text,submit=false){const launch=$('#wenye-kanshan .ks-launch'),entry=$('#ks-panel .ks-compose input'),form=$('#ks-panel .ks-compose');if(!launch||!entry||!form)return;if(launch.getAttribute('aria-expanded')!=='true')launch.click();entry.value=text;entry.dispatchEvent(new Event('input',{bubbles:true}));if(submit)form.requestSubmit();else entry.focus();}
  compose.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())talk(input.value.trim(),true);});
@@ -107,7 +107,7 @@ if(isJournal){
  window.addEventListener('storage',renderMoments);document.addEventListener('trail-local-restored',renderMoments);
 }
 // Visible release diagnostics; no credentials, records or request bodies are displayed.
-const release=el('details',undefined,'ui-release');release.append(el('summary','问野 · '+RELEASE));const info=el('p','正在检查离线资源版本…');release.append(info);main.append(release);
+const release=el('details',undefined,'ui-release');release.append(el('summary','Little Trail · '+RELEASE));const info=el('p','正在检查离线资源版本…');release.append(info);main.append(release);
 async function inspectCache(){if(!('serviceWorker'in navigator)){info.textContent='界面 '+RELEASE+' · 当前浏览器不支持离线缓存';return;}try{const reg=await navigator.serviceWorker.getRegistration(new URL('./',location.href));if(!reg){info.textContent='界面 '+RELEASE+' · 当前未启用离线缓存';return;}await reg.update();const active=reg.active;if(!active){info.textContent='界面 '+RELEASE+' · 离线资源正在更新';return;}const channel=new MessageChannel();const result=await new Promise(resolve=>{const timer=setTimeout(()=>resolve(null),3500);channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);};active.postMessage({type:'GET_VERSION'},[channel.port2]);});info.textContent='界面 '+RELEASE+' · 离线缓存 '+(result?.version||'旧版本正在更新，联网后刷新可同步');}catch{info.textContent='界面 '+RELEASE+' · 暂时无法检查离线缓存';}}
 inspectCache();window.WenyeUI={release:RELEASE,refresh(){refreshHome();refreshExplore();},showView};
 })();

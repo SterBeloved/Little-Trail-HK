@@ -1,7 +1,7 @@
 /* Zhihu edition: optional, trip-scoped community knowledge. No embedded credentials. */
 (()=>{
  const host=document.getElementById('trail-insights');if(!host)return;
- const endpoint="https://little-trail-zhihu-api.shianqi1116.workers.dev/analyze";
+ const endpoint="";
  const $=id=>document.getElementById(id), results=$('ti-results'),status=$('ti-status'),go=$('ti-run'),route=$('ti-route'),profile=$('ti-profile');
  let controller=null,version=0,summaryReady=false;const markViewed=()=>{if(!summaryReady||document.body.dataset.uiView!=='explore')return;const r=results.getBoundingClientRect();if(r.top<innerHeight-60&&r.bottom>60)document.dispatchEvent(new CustomEvent('trail-onboarding-evidence',{detail:{task:'community'}}))};if('IntersectionObserver'in window)new IntersectionObserver(markViewed,{threshold:[0,.05,.2]}).observe(results);window.addEventListener('hashchange',()=>requestAnimationFrame(markViewed));window.addEventListener('scroll',markViewed,{passive:true});
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
@@ -64,7 +64,7 @@ summaryReady=entries.length>0;const apply=el('button','应用到行程');apply.d
   summaryReady=false;go.disabled=true;go.setAttribute('aria-busy','true');results.replaceChildren();setStatus('正在搜索知乎攻略与评论，并整理原文证据…');
   let timeout;
   try{
-   const headers=await window.WenyeAccess.headers(signal);timeout=setTimeout(()=>controller?.abort(),70000);
+   if(!endpoint)throw Error("香港公開資料檢索尚未接通。");const headers=await window.WenyeAccess.headers(signal);timeout=setTimeout(()=>controller?.abort(),70000);
    const res=await fetch(endpoint,{method:'POST',headers,body:JSON.stringify({query:query.slice(0,150),profile:p.slice(0,500),count:3}),signal});
    if(id!==version)return;
    if(!res.ok)throw Error(res.status===401?'访问验证失败，请重试。':'分析服务暂时无法使用（'+res.status+'）。');
