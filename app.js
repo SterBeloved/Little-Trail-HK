@@ -35,7 +35,7 @@ $('#fill-sample').onclick=()=>{
   if(controller)return;
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
   const date=new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+7)).toISOString().slice(0,10);
-  const sample={destination:'江西萍乡',preferred_route:'武功山景区开放步道',departure_point:'长沙南站',hike_date:date,hike_days:2,transport_mode:'公共交通',available_hours:5,last_hike:'上个月徒步约3小时，略累',exercise_habits:'每周快走两次',trip_budget:600,gear_budget:'',gear_details:'已有登山鞋、背包、水壶',preferences_requests:'喜欢草甸，预留拍照时间，优先选择难度适中的开放路线。'};
+  const sample={destination:'香港西貢',preferred_route:'麥理浩徑第二段',departure_point:'西貢市中心',hike_date:date,hike_days:1,transport_mode:'公共交通',available_hours:5,last_hike:'上个月徒步约3小时，略累',exercise_habits:'每周快走两次',trip_budget:200,gear_budget:'',gear_details:'已有登山鞋、背包、水壶',preferences_requests:'喜歡海景，預留拍照時間，先核實路線及天氣。'};
   for(const [name,value] of Object.entries(sample))$('#plan-form').elements.namedItem(name).value=value;
   $('#plan-form').elements.namedItem('hiking_party').value='With others｜結伴同行';
   $('#plan-form').elements.namedItem('last_hike_effort').value=effortValues[3];

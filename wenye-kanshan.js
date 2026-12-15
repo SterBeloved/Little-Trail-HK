@@ -16,7 +16,7 @@ function toggle(v){open=v;panel.hidden=!v;launch.setAttribute("aria-expanded",St
 launch.addEventListener("click",()=>toggle(!open));root.querySelector(".ks-close").addEventListener("click",()=>toggle(false));
 root.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){e.stopPropagation();toggle(false);}});
 
-const labels={destination:"目的地",preferred_route:"徒步路线",departure_point:"出发城市或车站",hike_date:"出行日期",hike_days:"徒步天数",available_hours:"每日徒步时间",trip_budget:"每人出行预算（元）",gear_budget:"装备预算（元）",transport_mode:"交通方式",hiking_party:"同行方式",last_hike:"上次徒步",exercise_habits:"运动习惯",gear_details:"装备需求",preferences_requests:"风景偏好与要求"};
+const labels={destination:"目的地",preferred_route:"徒步路线",departure_point:"出发城市或车站",hike_date:"出行日期",hike_days:"徒步天数",available_hours:"每日徒步时间",trip_budget:"每人出行预算（HKD）",gear_budget:"装备预算（HKD）",transport_mode:"交通方式",hiking_party:"同行方式",last_hike:"上次徒步",exercise_habits:"运动习惯",gear_details:"装备需求",preferences_requests:"风景偏好与要求"};
 const numeric={hike_days:[1,14,1],available_hours:[1,16,.5],trip_budget:[1,100000,1],gear_budget:[0,100000,1]};
 const form=document.getElementById("plan-form"),compose=root.querySelector(".ks-compose"),entry=compose.querySelector("input"),send=compose.querySelector("button");
 let history=[],requestController=null,pendingPatch=null,revision=0;
