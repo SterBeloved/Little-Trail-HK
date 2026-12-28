@@ -48,5 +48,36 @@ body.wenye-redesign #wenye-passport h2{font-size:23px}
 .lt-handbook-group svg{width:24px;height:24px;margin-bottom:12px}
 .lt-subpage .lt-notice{padding:14px 16px;border:1px solid #ffffff38;border-radius:12px;background:#ffffff0a;font-size:14px}
 body.wenye-redesign .bottom-tabs a{font-family:var(--lt-sans)!important;font-weight:600}
-@media(max-width:899px){body.wenye-redesign{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}body.wenye-redesign>header{min-height:60px;padding:12px 18px}body.wenye-redesign main{padding-bottom:24px!important}body.wenye-redesign .bottom-tabs{bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#102d43f5!important;border-color:#ffffff38;box-shadow:0 6px 20px #081a2b45}body.wenye-redesign .bottom-tabs a{color:#e0e9ef!important}body.wenye-redesign .bottom-tabs a[aria-current=page]{color:#132c40!important;background:#dceae9!important}}
+@media(max-width:899px){body.wenye-redesign{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}body.wenye-redesign>header{min-height:60px;padding:12px 18px}body.wenye-redesign main{padding-bottom:24px!important}body.wenye-redesign .bottom-tabs{bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#fffffff5!important;border-color:#e0e4df;box-shadow:0 6px 20px #1b302018}body.wenye-redesign .bottom-tabs a{color:#58645d!important}body.wenye-redesign .bottom-tabs a[aria-current=page]{color:#184c38!important;background:#e6efe8!important}}
 @media(max-width:380px){.lt-wordmark{font-size:22px}.lt-header-tools{gap:5px}.lt-header-tools a{width:44px}.lt-handbook-grid{grid-template-columns:1fr}}
+
+/* Neutral preview: no time-of-day background, no full-page glass treatment. */
+@media screen{
+html{background:#fafaf8!important;color-scheme:light}
+body.wenye-redesign{
+ --sky-a:#fafaf8;--sky-b:#fafaf8;--sky-c:#fafaf8;--sky-d:#fafaf8;--sky-ink:#26342e;
+ --ink:#26342e;--muted:#657168;--paper:#fff;--line:#dfe4df;
+ --glass-fill:#fff;--glass-edge:#dfe4df;--glass-shadow:none;
+ --ux-ink:#26342e;--ux-muted:#657168;--ux-accent:#286a4e;--ux-on-accent:#fff;
+ --ux-panel:#fff;--ux-panel-ink:#26342e;--ux-edge:#aebbb0;
+ background:#fafaf8;color:var(--ink);
+}
+#wenye-global-sky{display:none!important}
+body.wenye-redesign .wenye-clock{background:transparent;color:var(--muted);padding:0}
+body.wenye-redesign .lt-header-tools a{border-color:#dfe4df;background:#fff;color:#26342e}
+body.wenye-redesign :is(.lt-account-links,.lt-handbook-entry,.lt-settings-card,.lt-handbook-group,.lt-notice){background:#fff;border-color:#dfe4df;box-shadow:none}
+.lt-account-links a+a,.lt-settings-link+.lt-settings-link{border-color:#e6e9e5}
+.lt-language-options label{border-color:#dfe4df}
+.lt-language-options label:has(input:checked){background:#edf4ee;border-color:#9bb7a4}
+.lt-language-options input{accent-color:#286a4e}
+body.wenye-redesign .bottom-tabs{background:#fffffff5!important;border:1px solid #e0e4df;box-shadow:0 6px 20px #1b302018}
+body.wenye-redesign .bottom-tabs a{color:#58645d!important}
+body.wenye-redesign .bottom-tabs a[aria-current=page]{background:#e6efe8!important;color:#184c38!important;border:1px solid transparent;box-shadow:none}
+body.wenye-redesign .bottom-tabs a:hover:not([aria-current=page]){background:#f1f3ef;color:#184c38!important}
+body.wenye-redesign :is(#ui-next .ui-continue-card,#trail-insights,#wenye-explore .ui-route-card,#ui-moments .ui-moment,#upcoming-section,#walk-section,#personal-section,#team-entry,#my-teams,#team-room,#wenye-passport){background:#fff;border-color:#dfe4df;box-shadow:none}
+body.wenye-redesign #wenye-passport{--ink:#26342e;--muted:#657168;color:#26342e}
+body.wenye-redesign #wenye-passport .passport-totals{border-color:#dfe4df}
+body.wenye-redesign :is(input:not([type=radio]):not([type=checkbox]),textarea,select){border-color:#dfe4df}
+body.wenye-redesign :focus-visible{outline:2px solid #286a4e;outline-offset:3px}
+body.wenye-redesign .ui-home-compose:focus-within{border-color:#83a391;box-shadow:0 0 0 2px #d9e9df}
+}

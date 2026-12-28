@@ -23,7 +23,7 @@ try{
   await page.locator('.ui-scenic-card').first().waitFor();
   assert.equal(await page.locator('#ui-inspiration .ui-scenic-card').count(),4);assert.equal(await page.getByLabel('国内徒步路线灵感',{exact:true}).count(),1);assert.equal(await page.getByLabel('国内徒步路线推荐',{exact:true}).isVisible(),false);
   assert.equal(await page.locator('#ui-home-message').evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
-  assert.equal(await page.locator('#wenye-global-sky').evaluate(n=>getComputedStyle(n).position),'fixed');
+  assert.equal(await page.locator('#wenye-global-sky').count(),0);
   const beforeSwipe=page.url();
   await page.locator('#ui-inspiration .ui-scenic-rail').evaluate(n=>{
    const start=new Touch({identifier:1,target:n,clientX:300,clientY:400}),end=new Touch({identifier:1,target:n,clientX:80,clientY:405});
@@ -45,8 +45,7 @@ try{
   await page.getByRole('button',{name:'关闭路线详情',exact:true}).click();
   await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:'test-results/'+label+'-home.png',fullPage:true});
-  const palette={dawn:'#8fb8e0',day:'#0e8f6e',dusk:'#8eb7ff',night:'#062a4a',blue:'#1e2a5a'};
-  for(const [phase,color]of Object.entries(palette))assert.equal(await page.evaluate(({phase})=>{document.body.dataset.sky=phase;return getComputedStyle(document.body).getPropertyValue('--sky-a').trim();},{phase}),color);
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(250, 250, 248)');
   await page.locator('.bottom-tabs [data-ui-nav=explore]').click();
   await page.getByRole('heading',{name:'暂无已保存路线',exact:true}).waitFor();assert.equal(await page.getByLabel('国内徒步路线灵感',{exact:true}).isVisible(),false);assert.equal(await page.getByLabel('国内徒步路线推荐',{exact:true}).isVisible(),true);assert.equal(await page.locator('#ux-explore-routes .ui-scenic-card').count(),4);
   assert.equal(await page.locator('#trail-insights').isVisible(),true);
@@ -104,7 +103,7 @@ try{
   assert.equal(await page.locator('#record-section').evaluate(n=>n.classList.contains('is-open')),false);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'archive must not overflow '+label);
   assert.deepEqual(errors,[],label+' browser errors');
-  console.log(label+': navigation, real-data views, planner persistence, chat handoff, trip modules, archive and unchanged sky palettes passed');
+  console.log(label+': navigation, real-data views, planner persistence, chat handoff, trip modules, archive and neutral light background passed');
   await context.close();
  }
  const context=await browser.newContext({viewport:{width:390,height:844}});await context.addInitScript(()=>localStorage.setItem("wenye-onboarding-v1",JSON.stringify({tour:"skipped"})));const page=await context.newPage();await page.goto(route);
@@ -115,6 +114,6 @@ try{
  await page.getByRole('button',{name:'确认应用',exact:true}).click();await page.locator('#ux-ai-planning>summary').click();await page.locator('#destination').waitFor();const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('little-trail-trips-v2')));
  assert.equal(after.trips.length,before.trips.length+1);assert.deepEqual(after.trips.find(t=>t.id===before.active),before.trips.find(t=>t.id===before.active));
  assert.notEqual(after.active,before.active);assert.match(await page.locator('#destination').inputValue(),/武功山/);
- await page.goto(route+'journal.html');assert.equal(await page.locator('#wenye-global-sky').count(),1);
- await context.close();console.log('Inspiration: images, licensed credits, batch cycling, route details, full-screen sky and non-destructive draft creation passed');
+ await page.goto(route+'journal.html');assert.equal(await page.locator('#wenye-global-sky').count(),0);
+ await context.close();console.log('Inspiration: images, licensed credits, batch cycling, route details, neutral background and non-destructive draft creation passed');
 }finally{await browser.close();}

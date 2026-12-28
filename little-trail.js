@@ -1,7 +1,7 @@
 /* Shared brand, utility navigation, and offline resource verification. */
 (()=>{
 'use strict';
-const RELEASE='hk-layout-20261228-1';
+const RELEASE='hk-light-20261228-2';
 const svg=(paths,cls)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');if(cls)s.classList.add(cls);for(const d of paths){const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',d);s.append(p);}return s;};
 const url=(path)=>{const u=new URL(path,location.href);u.searchParams.set('v',RELEASE);return u.href;};
 const brand=document.querySelector('body>header .brand');

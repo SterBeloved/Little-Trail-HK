@@ -1,7 +1,7 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='hk-layout-20261228-1', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='hk-light-20261228-2', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};

@@ -1,5 +1,5 @@
 /* Versioned public assets only. API requests and user data never enter this cache. */
-const RELEASE='hk-layout-20261228-1';
+const RELEASE='hk-light-20261228-2';
 const CACHE='little-trail-hk-offline-'+RELEASE;
 const FILES=['settings.html','handbook.html','little-trail.css','little-trail.js','hk-local.js','hk-local.css','trail-catalog.json','interaction.css','onboarding-core.js','onboarding.js','workflow-core.js','workflow.js','workflow.css','locale.js','vendor/opencc.js','vendor/opencc-s2t.js','trip.html','trip.js','trip-data.js','trip.css','trips.js','checklist.js','journal.css','mobile.css','teams.css','team-core.js','config.js','index.html','styles.css','app.js','mobile.js','journal.html','journal.js','reviews.js','backup.html','backup.css','backup.js','backup-model.js','vendor/fflate.js','vendor/qrcode.js','adoption-core.js','adoption.js','adoption.css','journey-core.js','journey.js','journey.css','organize-core.js','organize.js','organize.css','safety.js','quality-core.js','quality.js','quality.css','flow-core.js','flow.js','flow.css','wenye-walk.js','wenye-walk.css','wenye-passport.js','wenye-passport.css','wenye-glass.css','wenye-ui.css','wenye-ui.js','wenye-memory.js','wenye-kanshan.js','wenye-kanshan.css','wenye-sky.js','wenye-sky.css','wenye-access.js','trail-insights.js','teams.html'];
 const base=new URL('./',self.location.href);
