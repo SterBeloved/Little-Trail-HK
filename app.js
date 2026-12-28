@@ -55,8 +55,8 @@ const feedbackForm=$('#feedback-form');
 feedbackForm.addEventListener('submit',async ev=>{
   ev.preventDefault();
   if(!feedbackForm.reportValidity())return;
-  if(!window.PLANNER_CONFIG?.feedbackEndpoint){status.textContent='香江版回饋服務尚未接通。';return;}
   const button=$('#feedback-send'), status=$('#feedback-status');
+  if(!window.PLANNER_CONFIG?.feedbackEndpoint){status.textContent='香江版回饋服務尚未接通。';return;}
   if(button.disabled)return;
   const data=new FormData(feedbackForm);
   data.set('run_id',feedbackForm.dataset.runId||'unavailable');

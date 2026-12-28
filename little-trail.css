@@ -1,0 +1,52 @@
+/* Mobile-first layout refinements, layered over the existing visual system. */
+:root{--lt-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","PingFang TC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
+body.wenye-redesign{font-family:var(--lt-sans)}
+body.wenye-redesign :is(h1,h2,h3,h4,h5,legend,summary,label,button,input,select,textarea,.bottom-tabs a,.passport-totals strong,.passport-totals small){font-family:var(--lt-sans)!important;letter-spacing:normal}
+body.wenye-redesign>header{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:14px 24px;gap:12px}
+body.wenye-redesign>header .brand{display:inline-flex;align-items:center;gap:9px;flex:0 1 auto;min-width:0;text-decoration:none;color:var(--ink);font-size:22px;line-height:1.2}
+.lt-brand-mark{width:30px;height:30px;flex:none}
+.lt-wordmark{font:600 25px/1.2 Georgia,serif;letter-spacing:-.035em;white-space:nowrap}
+.lt-header-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lt-header-tools a{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:13px;color:var(--ink);background:#ffffff0d;text-decoration:none}
+.lt-header-tools svg{width:23px;height:23px}
+.lt-header-tools a:focus-visible,.lt-account-links a:focus-visible,.lt-handbook-entry a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body.wenye-redesign main>h1{font-size:clamp(25px,4.6vw,36px);line-height:1.3;margin:12px 0 22px}
+body.wenye-redesign .ui-moments-section{padding:0;margin:24px 0}
+body.wenye-redesign .ui-moments-section h2{font-size:22px}
+body.wenye-redesign #ui-moments .ui-empty{padding:12px 0 16px;min-height:0;gap:6px}
+body.wenye-redesign #ui-moments .ui-empty h3{font-size:17px;margin:0}
+body.wenye-redesign #ui-moments .ui-empty p:empty,body.wenye-redesign #ui-moments .ui-empty-symbol{display:none}
+body.wenye-redesign #wenye-passport{margin:16px 0 24px;padding:22px}
+body.wenye-redesign #wenye-passport h2{font-size:23px}
+.lt-account-links,.lt-handbook-entry,.lt-settings-card,.lt-handbook-group{border:1px solid #ffffff38;border-radius:16px;background:#ffffff0e;color:var(--ink);overflow:hidden}
+.lt-account-links{margin:0 0 20px}
+.lt-account-links a,.lt-handbook-entry a,.lt-settings-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;min-height:48px;color:inherit;text-decoration:none}
+.lt-account-links a+a,.lt-settings-link+.lt-settings-link{border-top:1px solid #ffffff25}
+.lt-handbook-entry{margin:14px 0 24px}
+.lt-handbook-entry a{justify-content:flex-start}
+.lt-handbook-entry strong,.lt-handbook-entry small{display:block}
+.lt-handbook-entry small{font-size:13px;opacity:.8;margin-top:4px}
+.lt-handbook-entry a>span:last-child{margin-left:auto;font-size:25px}
+.lt-entry-icon{font-size:24px}
+.lt-subpage main{max-width:760px!important;margin-inline:auto!important}
+.lt-subpage h1{margin:12px 0 18px!important}
+.lt-subpage h2{font-size:18px;margin:0 0 14px}
+.lt-subpage p{line-height:1.65}
+.lt-settings-card,.lt-handbook-group{padding:18px;margin:14px 0}
+.lt-settings-card fieldset{border:0;padding:0;margin:0;min-width:0}
+.lt-language-options{display:grid;gap:8px}
+.lt-language-options label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 12px;border:1px solid #ffffff38;border-radius:10px;margin:0;cursor:pointer}
+.lt-language-options input{margin:0;width:20px;height:20px;min-height:0;accent-color:#b6e1d8}
+.lt-language-options label:has(input:checked){background:#ffffff1f;border-color:#ffffff80}
+.lt-settings-link{padding:12px 0}
+.lt-note{font-size:14px;color:var(--muted);margin:12px 0 0}
+.lt-offline-status{font-size:14px;line-height:1.6;margin:8px 0 0}
+.lt-handbook-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.lt-handbook-group{margin:0;padding:17px;min-height:104px}
+.lt-handbook-group h2{margin:0 0 8px;font-size:17px;line-height:1.4}
+.lt-handbook-group p{font-size:13px;margin:0;color:var(--muted)}
+.lt-handbook-group svg{width:24px;height:24px;margin-bottom:12px}
+.lt-subpage .lt-notice{padding:14px 16px;border:1px solid #ffffff38;border-radius:12px;background:#ffffff0a;font-size:14px}
+body.wenye-redesign .bottom-tabs a{font-family:var(--lt-sans)!important;font-weight:600}
+@media(max-width:899px){body.wenye-redesign{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}body.wenye-redesign>header{min-height:60px;padding:12px 18px}body.wenye-redesign main{padding-bottom:24px!important}body.wenye-redesign .bottom-tabs{bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#102d43f5!important;border-color:#ffffff38;box-shadow:0 6px 20px #081a2b45}body.wenye-redesign .bottom-tabs a{color:#e0e9ef!important}body.wenye-redesign .bottom-tabs a[aria-current=page]{color:#132c40!important;background:#dceae9!important}}
+@media(max-width:380px){.lt-wordmark{font-size:22px}.lt-header-tools{gap:5px}.lt-header-tools a{width:44px}.lt-handbook-grid{grid-template-columns:1fr}}

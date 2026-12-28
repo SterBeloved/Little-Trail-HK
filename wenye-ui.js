@@ -1,16 +1,16 @@
 /* Wenye shell: presentation over existing planners, records and APIs. No data migration. */
 (()=>{
 'use strict';
-const RELEASE='hk-local-20261215-2', $=s=>document.querySelector(s), main=$('main');
+const RELEASE='hk-layout-20261228-1', $=s=>document.querySelector(s), main=$('main');
 if(!main)return;
 const isPlanner=!!$('#plan-form'), isJournal=!!$('#walks'), isTrip=!!$('#departure-content');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-const iconPaths={profile:'M19 21v-2a7 7 0 0 0-14 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',teams:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',explore:'m15 9-2 4-4 2 2-4 4-2M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',itinerary:'M7 3h10v18H7zM10 7h4M10 11h4M10 15h4',archive:'M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4M15 8h.01'};
+const iconPaths={profile:'M19 21v-2a7 7 0 0 0-14 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',teams:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',explore:'m15 9-2 4-4 2 2-4 4-2M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',itinerary:'M7 3h10v18H7zM10 7h4M10 11h4M10 15h4',archive:'M19 21v-2a7 7 0 0 0-14 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8'};
 function icon(key){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','nav-icon');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',iconPaths[key]);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-linejoin','round');p.setAttribute('stroke-linecap','round');svg.append(p);return svg;}
 const nav=$('.bottom-tabs')||el('nav',undefined,'bottom-tabs');
 const teamBadge=nav.querySelector('.team-badge');
 nav.replaceChildren();nav.setAttribute('aria-label','主要导航');
-const destinations=[['explore','探索','index.html#explore'],['itinerary','行程','index.html#itinerary'],['home','首页','index.html#home'],['teams','队伍','teams.html'],['archive','档案','journal.html']];
+const destinations=[['explore','探索','index.html#explore'],['itinerary','行程','index.html#itinerary'],['home','首页','index.html#home'],['teams','队伍','teams.html'],['archive','我的','journal.html']];
 for(const [key,label,href]of destinations){const a=el('a');a.href=href;a.dataset.uiNav=key;a.append(icon(key),el('span',label));nav.append(a);}
 if(!nav.isConnected)document.body.append(nav);
 document.body.classList.add('wenye-nav-ready','wenye-redesign');
@@ -18,14 +18,14 @@ document.documentElement.dataset.uiRelease=RELEASE;
 window.WenyePageURL=href=>{const u=new URL(href,location.href);u.searchParams.set('v',RELEASE);if(u.pathname.endsWith('/index.html')||u.pathname.endsWith('/')){if(u.hash==='#planner'||(!u.hash&&u.searchParams.has('plan')))u.hash='itinerary';else if(!u.hash)u.hash='home';}return u.href;};
 // Version internal documents too: / and index.html otherwise keep independent HTTP caches.
 const pageRoot=new URL('./',location.href);
-function versionLink(a){try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin!==pageRoot.origin||!u.pathname.startsWith(pageRoot.pathname))return;const name=u.pathname.slice(pageRoot.pathname.length);if(!['','index.html','journal.html','trip.html','teams.html','backup.html'].includes(name))return;if(a.getAttribute('href')?.startsWith('#'))return;u.searchParams.set('v',RELEASE);a.href=u.href;}catch{}}
+function versionLink(a){try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin!==pageRoot.origin||!u.pathname.startsWith(pageRoot.pathname))return;const name=u.pathname.slice(pageRoot.pathname.length);if(!['','index.html','journal.html','trip.html','teams.html','backup.html','settings.html','handbook.html'].includes(name))return;if(a.getAttribute('href')?.startsWith('#'))return;u.searchParams.set('v',RELEASE);a.href=u.href;}catch{}}
 document.querySelectorAll('a[href]').forEach(versionLink);
 document.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(a)versionLink(a);},true);
 
 const top=$('body>header');
 if(top){
- const brand=top.querySelector('.brand');if(brand){brand.replaceChildren(el('span','Little Trail','ui-brand-cn'),el('span','little trail','ui-brand-en'));brand.setAttribute('aria-label','Little Trail Little Trail 首页');}
- const utility=el('div',undefined,'ui-utilities');const avatar=el('a',undefined,'ui-avatar');avatar.href='journal.html#profile';avatar.setAttribute('aria-label','我的资料管理');avatar.title='我的资料管理';avatar.append(icon('profile'));utility.append(avatar);top.querySelector('.ui-utilities')?.remove();top.append(utility);
+ const brand=top.querySelector('.brand');if(brand){brand.replaceChildren(el('span','Little Trail','lt-wordmark'));brand.setAttribute('aria-label','Little Trail');}
+ top.querySelectorAll(':scope > a:not(.brand)').forEach(a=>a.remove());
  // Legacy text navigation is replaced by the five destinations and avatar.
  top.querySelectorAll('.toplinks>a').forEach(a=>a.remove());const examples=top.querySelector('.toplinks');if(examples){examples.classList.add('ui-planner-examples');main.prepend(examples);}
 }
@@ -46,11 +46,11 @@ if(isPlanner){
  if(!location.hash&&!new URLSearchParams(location.search).has('plan'))history.replaceState(null,'',location.pathname+location.search+'#home');
  document.body.classList.add('ui-planner-page');
  const hero=$('.wenye-hero'),insights=$('#trail-insights');
- for(const child of main.children)child.dataset.uiView=child===hero?'home':child===insights?'explore':child.tagName==='FOOTER'?'all':'itinerary';
+ for(const child of main.children)child.dataset.uiView=child===hero?'home':(child===insights||child.id==='hk-local')?'explore':child.tagName==='FOOTER'?'all':'itinerary';
  hero.id='wenye-home';hero.setAttribute('aria-label','徒步规划首页');
  hero.classList.add('ui-home-hero');
  const title=$('#wenye-title');title.textContent='今天想去哪里？';
- const oldEnglish=hero.querySelector('.wenye-english');oldEnglish.textContent='WITH KANSHAN · LITTLE TRAIL';
+ const oldEnglish=hero.querySelector('.wenye-english');if(oldEnglish)oldEnglish.hidden=true;
  const greeting=hero.querySelector('.wenye-tagline');greeting.id='ui-greeting';
  const companion=$('#wenye-kanshan');if(companion){hero.insertBefore(companion,hero.querySelector('.wenye-hero-content'));companion.classList.add('ui-hero-companion');}
  const compose=el('form',undefined,'ui-home-compose');compose.id='ui-home-compose';
@@ -63,7 +63,7 @@ if(isPlanner){
  function renderQuick(){quick.replaceChildren();const t=window.TrailTrips?.active();const configured=!!(t?.fields?.destination||t?.workflow?.route?.name);const actions=configured?[['装备准备',()=>{location.hash='itinerary';window.TrailWorkflow?.setStage('prepare');document.querySelector('#wf-supplies')?.scrollIntoView({block:'start'})}],['推荐周末徒步路线',()=>talk('请推荐周末徒步路线，先结合当前资料确认出发地、时间与体能。',true)]]:[['推荐周末徒步路线',()=>talk('请推荐周末徒步路线，先确认我的出发地、时间与体能。',true)],['帮我规划一次徒步',()=>talk('请帮我规划一次徒步，使用当前行程资料，先确认缺少的信息。',true)]];for(const [label,fn]of actions){const b=el('button',label);b.type='button';b.onclick=fn;quick.append(b)}}renderQuick();
 
  hero.append(compose,privacy,quick);
- const next=el('section',undefined,'ui-next-section');next.id='ui-next';next.dataset.uiView='home';next.append(el('p','YOUR NEXT LITTLE ADVENTURE','ui-eyebrow'),el('h2','我的下一站'));const nextContent=el('div');next.append(nextContent);hero.after(next);
+ const next=el('section',undefined,'ui-next-section');next.id='ui-next';next.dataset.uiView='home';next.append(el('p','YOUR NEXT LITTLE ADVENTURE','ui-eyebrow'),el('h2','我的下一站'));const nextContent=el('div');next.append(nextContent);hero.after(next);const handbook=el('section',undefined,'lt-handbook-entry');handbook.dataset.uiView='home';handbook.innerHTML='<a href="handbook.html"><span class="lt-entry-icon" aria-hidden="true">▤</span><span><strong>离线风险手册</strong><small>地形、天气与应急知识</small></span><span aria-hidden="true">›</span></a>';next.after(handbook);
  const explore=el('section',undefined,'ui-explore-section');explore.id='wenye-explore';explore.dataset.uiView='explore';explore.append(el('h1','探索路线'));
  const tools=el('div',undefined,'ui-explore-tools');const search=el('input');search.type='search';search.placeholder='搜索已保存的目的地或路线';search.setAttribute('aria-label','搜索已保存路线');tools.append(search);const newPlan=el('a','＋ 规划新路线','ui-link-button');newPlan.href='#itinerary';tools.append(newPlan);explore.append(tools);
  const cards=el('div',undefined,'ui-route-grid');cards.setAttribute('aria-live','polite');explore.append(cards);insights.before(explore);
@@ -88,7 +88,7 @@ if(isPlanner){
  const formTitle=el('div',undefined,'ui-planner-heading');formTitle.append(el('h1','行程'));formTitle.dataset.uiView='itinerary';$('#planner').before(formTitle);showView(hashView());
  function timeline(){for(const section of document.querySelectorAll('#plan-content>.plan-section')){if(section.dataset.uiTimeline)return;section.dataset.uiTimeline='true';const heading=section.querySelector('h3');if(!heading)continue;const details=el('details');details.open=true;details.className='ui-plan-module';const summary=el('summary',heading.textContent);summary.setAttribute('aria-label','展开或收起：'+heading.textContent);details.append(summary);for(const child of [...section.childNodes])if(child!==heading)details.append(child);heading.remove();section.append(details);}}
  new MutationObserver(timeline).observe($('#plan-content'),{childList:true});timeline();
-}else{markNav(isJournal?'archive':isTrip?'itinerary':location.pathname.endsWith('teams.html')?'teams':'archive');}
+}else{markNav(isJournal?'archive':isTrip?'itinerary':location.pathname.endsWith('teams.html')?'teams':location.pathname.endsWith('handbook.html')?'': 'archive');}
 if(isTrip){
  const content=$('#departure-content');content.classList.add('ui-trip-timeline');const overview=$('#departure-title')?.closest('section');if(overview)content.prepend(overview);
  for(const section of [...content.children]){if(section.tagName!=='SECTION'||section.id==='wenye-walk'||section.classList.contains('finish-trip'))continue;const h=section.querySelector('h2,h3');if(!h)continue;const details=el('details');details.open=!!section.querySelector('#departure-title');details.className='ui-trip-module';const summary=el('summary',h.textContent||'行程模块');details.append(summary);for(const n of [...section.childNodes])details.append(n);section.append(details);}
@@ -100,7 +100,7 @@ if(isJournal){
  document.body.classList.add('ui-archive-page');
  const fold=$('.profile-fold');if(fold){const profileDialog=el('dialog',undefined,'ui-profile-dialog');profileDialog.id='ui-profile-dialog';profileDialog.setAttribute('aria-label','我的资料管理');const close=el('button','×','ui-profile-close');close.type='button';close.setAttribute('aria-label','关闭资料管理');const closeProfile=()=>{const form=$('#profile');if(!window.TrailSafety||TrailSafety.allowFormClose(form)){if(profileDialog.classList.contains('is-closing'))return;const finish=()=>{profileDialog.close();profileDialog.classList.remove('is-closing');document.body.classList.remove('ui-profile-open');if(location.hash==='#profile')history.replaceState(null,'',location.pathname+location.search);};if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();}else{profileDialog.classList.add('is-closing');setTimeout(finish,280);}}};close.onclick=closeProfile;profileDialog.addEventListener('cancel',event=>{event.preventDefault();closeProfile();});const heading=el('h2','我的资料管理');fold.open=true;fold.querySelector('summary')?.remove();const content=el('div',undefined,'ui-profile-content');while(fold.firstChild)content.append(fold.firstChild);fold.remove();profileDialog.append(close,heading,content);document.body.append(profileDialog);let swipe=null;profileDialog.addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('input,textarea,select,button,a'))swipe={x:e.touches[0].clientX,y:e.touches[0].clientY};else swipe=null;},{passive:true});profileDialog.addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;swipe=null;if(dx>85&&Math.abs(dy)<45)closeProfile();},{passive:true});profileDialog.addEventListener('click',e=>{if(e.target!==profileDialog)return;const r=profileDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right)closeProfile();});function openProfile(){if(location.hash==='#profile'&&!profileDialog.open){document.body.classList.add('ui-profile-open');profileDialog.showModal();}}window.addEventListener('hashchange',openProfile);openProfile();}
 
- const moments=el('section',undefined,'ui-moments-section');moments.id='ui-moments';moments.append(el('h2','山野随记'));const gallery=el('div',undefined,'ui-photo-timeline');moments.append(gallery);$('#wenye-passport').before(moments);
+ const moments=el('section',undefined,'ui-moments-section');moments.id='ui-moments';moments.append(el('h2','山野随记'));const gallery=el('div',undefined,'ui-photo-timeline');moments.append(gallery);$('#wenye-passport').after(moments);const account=el('section',undefined,'lt-account-links');account.innerHTML='<a href="#profile">个人徒步资料 <span aria-hidden="true">›</span></a><a href="settings.html">设置 <span aria-hidden="true">›</span></a>';main.querySelector('h1').after(account);
  const renderMoments=()=>{gallery.replaceChildren();const rows=trips().flatMap(t=>notes(t).map(n=>({t,n}))).filter(({n})=>typeof n.text==='string'||n.photo).sort((a,b)=>(Number(b.n.time)||0)-(Number(a.n.time)||0)).slice(0,50);for(const {t,n}of rows){const card=el('article',undefined,'ui-moment');const src=typeof n.photo==='string'&&n.photo.length<=150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(n.photo)?n.photo:'';if(src){const img=el('img');img.src=src;img.alt=tripName(t)+' · 山野随记';img.loading='lazy';card.append(img);}const copy=el('div');const time=el('time',Number(n.time)>0&&Number.isFinite(Number(n.time))?new Date(n.time).toLocaleDateString('zh-HK'):'日期未记录');copy.append(time,el('h3',tripName(t)));if(n.text)copy.append(el('p',String(n.text).slice(0,300)));const link=el('a','回到这段行程 ↗');link.href=routeLink(t);copy.append(link);card.append(copy);gallery.append(card);}if(!rows.length){const empty=el('div',undefined,'ui-empty');empty.append(el('span','✧','ui-empty-symbol'),el('h3','暂无随记'),el('p',''));const link=el('a','记录第一次徒步');link.href='#record';link.onclick=e=>{e.preventDefault();document.querySelector('#new-walk')?.click()};empty.append(link);gallery.append(empty);}};
  const decorateRecords=()=>{for(const record of $('#walks').querySelectorAll('.walk')){if(record.dataset.uiDecorated)continue;record.dataset.uiDecorated='true';const t=trips().find(t=>t.recordId===record.dataset.recordId);if(t&&photo(t))record.prepend(art(t));record.classList.add('ui-record-card');}};
  new MutationObserver(decorateRecords).observe($('#walks'),{childList:true});decorateRecords();renderMoments();

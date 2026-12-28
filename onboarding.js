@@ -11,7 +11,7 @@ function data(){let trips=[],journal={};try{trips=window.TrailTrips?.read().trip
 function record(key){if(!C.TASKS.some(([k])=>k===key))return;saved.evidence[key]=true;write();render()}
 function gotoTask(view,target,focus=false){location.hash=view;window.WenyeUI?.showView(view);requestAnimationFrame(()=>requestAnimationFrame(()=>{const el=document.querySelector(target);el?.scrollIntoView({block:'start',behavior:'instant'});if(focus)el?.focus({preventScroll:true})}))}
 function navigate(task){
- if(task==='explore')return gotoTask('explore','#ux-explore-routes');
+ if(task==='explore')return gotoTask('explore','#hk-local');
  if(task==='community')return gotoTask('explore','#ti-route',true);
  if(task==='trip'){window.TrailWorkflow?.create();return gotoTask('itinerary','#trip-workspace')}
  window.TrailWorkflow?.setStage(task==='check'?'check':'prepare');gotoTask('itinerary',task==='supplies'?'#wf-supplies':'#trip-workspace');
@@ -26,7 +26,7 @@ function render(){if(!card)return;const p=data();card.hidden=saved.hidden||p.com
 const next=document.querySelector('#ui-next');
 if(next){card=n('section',undefined,'ux-task-card');card.id='ux-getting-started';card.dataset.uiView='home';card.setAttribute('aria-labelledby','ux-start-title');next.before(card);if(document.body.dataset.uiView!=='home')card.classList.add('ui-view-hidden');render()}
 function finishTour(kind){saved.tour=kind;write();if(tour){tour.close();tour.remove();tour=null}window.removeEventListener('resize',position);window.visualViewport?.removeEventListener('resize',position);returnFocus?.focus?.({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});render()}
-const steps=[['#ui-home-compose','和刘Little Trail聊聊','输入目的地或出行想法，开始规划。'],['.bottom-tabs [data-ui-nav=explore]','探索路线','在探索中查看路线、公開路線資料与 AI 总结。'],['.bottom-tabs [data-ui-nav=itinerary]','准备行程','在行程中管理装备、路餐和行前检查。']];
+const steps=[['#ui-home-compose','和Little Trail聊聊','输入目的地或出行想法，开始规划。'],['.bottom-tabs [data-ui-nav=explore]','探索路线','在探索中查看路线、公開路線資料与 AI 总结。'],['.bottom-tabs [data-ui-nav=itinerary]','准备行程','在行程中管理装备、路餐和行前检查。']];
 function position(){if(!tour?.open)return;const target=document.querySelector(steps[tourStep][0]);if(!target)return;const r=target.getBoundingClientRect(),spot=tour.querySelector('.ux-tour-spot'),panel=tour.querySelector('.ux-tour-panel');const vw=window.visualViewport?.width||innerWidth,vh=window.visualViewport?.height||innerHeight;
  Object.assign(spot.style,{left:Math.max(4,r.left-5)+'px',top:Math.max(4,r.top-5)+'px',width:Math.min(vw-8,r.width+10)+'px',height:r.height+10+'px'});
  const ph=panel.getBoundingClientRect().height,pw=panel.getBoundingClientRect().width;let y=r.bottom+18;if(y+ph>vh-12)y=r.top-ph-18;y=Math.max(12,Math.min(y,vh-ph-12));Object.assign(panel.style,{left:Math.max(16,Math.min(r.left,vw-pw-16))+'px',top:y+'px'});
